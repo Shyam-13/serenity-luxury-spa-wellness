@@ -1,0 +1,123 @@
+.phil {
+  position: relative;
+  background-color: var(--ivory);
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--rule-light);
+}
+
+.phil__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(3rem, 7vw, 7.5rem);
+  align-items: start;
+}
+
+.phil__media-col {
+  position: sticky;
+  top: 7.5rem;
+}
+
+.phil__media {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+}
+
+.phil__caption {
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.phil__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-top: clamp(0rem, 4vw, 3.5rem);
+}
+
+.phil__heading {
+  color: var(--forest);
+}
+
+.phil__quote {
+  margin-block: 1rem;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--gold);
+  font-size: clamp(1.45rem, 2.25vw, 2rem);
+  line-height: 1.38;
+  font-style: italic;
+  color: var(--forest);
+  max-width: 28ch;
+}
+
+.phil__quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.phil__pillars {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--rule-light);
+}
+
+.phil__pillar {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1.25rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--rule-light);
+  transition: border-color 0.35s ease;
+}
+
+.phil__pillar:hover {
+  border-bottom-color: var(--gold);
+}
+
+.phil__pillar-idx {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  padding-top: 0.2rem;
+}
+
+.phil__pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 0.35rem;
+}
+
+.phil__pillar-desc {
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+@media (max-width: 960px) {
+  .phil__grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .phil__media-col {
+    position: static;
+    max-width: 480px;
+  }
+
+  .phil__copy {
+    padding-top: 0;
+  }
+}

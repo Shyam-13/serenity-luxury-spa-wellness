@@ -1,0 +1,96 @@
+.testi {
+  background-color: var(--ivory-soft);
+  padding-block: clamp(5.5rem, 11vw, 9.5rem);
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.testi__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.5rem;
+  max-width: 980px;
+}
+
+.testi__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  min-height: 220px;
+  justify-content: center;
+}
+
+.testi__quote {
+  font-size: clamp(1.65rem, 3.2vw, 2.75rem);
+  line-height: 1.28;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--forest);
+  max-width: 28ch;
+}
+
+.testi__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.testi__author {
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.testi__dot {
+  color: var(--gold);
+}
+
+.testi__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.testi__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-light-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.testi__arrow:hover {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+.testi__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.testi__bar {
+  width: 30px;
+  height: 2px;
+  background-color: var(--rule-light-strong);
+  transition: width 0.4s var(--ease-editorial), background-color 0.4s ease;
+}
+
+.testi__bar--active {
+  width: 56px;
+  background-color: var(--gold);
+}

@@ -1,0 +1,105 @@
+.dining {
+  position: relative;
+  background-color: var(--beige);
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--rule-light);
+}
+
+.dining__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(3rem, 6.5vw, 6.5rem);
+  align-items: center;
+}
+
+.dining__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dining__title {
+  color: var(--forest);
+}
+
+.dining__menu {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--rule-light-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.dining__course {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dining__course-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dining__course-name {
+  font-size: 1.5rem;
+  color: var(--forest);
+}
+
+.dining__course-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.dining__course-note {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.dining__media-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.85fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.dining__frame {
+  will-change: transform;
+}
+
+.dining__frame--main {
+  aspect-ratio: 4 / 3;
+  margin-top: 2.5rem;
+}
+
+.dining__frame--sub {
+  aspect-ratio: 4 / 5;
+}
+
+.dining__img-grade {
+  filter: saturate(0.84) contrast(0.98) sepia(0.08);
+}
+
+@media (max-width: 960px) {
+  .dining__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dining__frame--main {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .dining__media-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,225 @@
+.hshowcase {
+  position: relative;
+  min-height: 100svh;
+  background-color: #2f3529;
+  color: #f7f4ee;
+  padding-top: clamp(5rem, 9vh, 6.75rem);
+  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hshowcase__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vh, 3rem);
+  flex-wrap: wrap;
+}
+
+.hshowcase__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a7aa91;
+  margin-bottom: 0.75rem;
+}
+
+.hshowcase__eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.hshowcase__title {
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  line-height: 1.04;
+  color: #f7f4ee;
+}
+
+.hshowcase__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.hshowcase__hint {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 238, 0.56);
+}
+
+.hshowcase__viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hshowcase__track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.35rem, 2.5vw, 2.25rem);
+  padding-inline: var(--gutter);
+  width: max-content;
+  will-change: transform;
+}
+
+.showcase-card {
+  display: block;
+  width: clamp(310px, 31vw, 440px);
+  flex-shrink: 0;
+  color: #f7f4ee;
+}
+
+.showcase-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #20251c;
+}
+
+.showcase-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.showcase-card:hover .showcase-card__img {
+  transform: scale(1.09);
+}
+
+.showcase-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 28, 21, 0.24) 0%,
+    rgba(24, 28, 21, 0.08) 42%,
+    rgba(24, 28, 21, 0.84) 100%
+  );
+  pointer-events: none;
+}
+
+.showcase-card__idx {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.45rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #e4d4b7;
+}
+
+.showcase-card__overlay {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.showcase-card__tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c8cbb6;
+}
+
+.showcase-card__title {
+  font-size: clamp(1.65rem, 2.2vw, 2.2rem);
+  line-height: 1.1;
+  color: #f7f4ee;
+}
+
+.showcase-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(247, 244, 238, 0.2);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: rgba(247, 244, 238, 0.84);
+}
+
+.showcase-card__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: #e4d4b7;
+}
+
+.hshowcase__footer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 3.5vh, 2.75rem);
+}
+
+.hshowcase__bar {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(247, 244, 238, 0.18);
+  overflow: hidden;
+}
+
+.hshowcase__fill {
+  width: 100%;
+  height: 100%;
+  background-color: #a7aa91;
+  will-change: transform;
+}
+
+.hshowcase__dir {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a7aa91;
+}
+
+/* Mobile & Tablet: natural touch-friendly horizontal swipe without forced pinning */
+@media (max-width: 1023px) {
+  .hshowcase {
+    min-height: 0;
+    padding-block: var(--section-py);
+  }
+
+  .hshowcase__aside {
+    align-items: flex-start;
+  }
+
+  .hshowcase__hint,
+  .hshowcase__footer {
+    display: none;
+  }
+
+  .hshowcase__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.75rem;
+  }
+
+  .showcase-card {
+    width: min(82vw, 350px);
+    scroll-snap-align: start;
+  }
+}

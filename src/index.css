@@ -1,0 +1,386 @@
+/* ============================================================================
+   SERENITY — Luxury Spa & Wellness Resort Design System
+   Palette: Soft Ivory, Warm Beige, Deep Forest Green, Muted Antique Gold
+   Typography: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (UI)
+   ============================================================================ */
+
+:root {
+  /* Core Palette */
+  --ivory: #f5f1e9;
+  --ivory-soft: #faf7f2;
+  --beige: #e7dfd1;
+  --sand: #d4c8b4;
+  --stone: #b8ac98;
+  --forest: #1c2e24;
+  --forest-mid: #253b2f;
+  --forest-deep: #122019;
+  --moss: #3b5244;
+  --gold: #a98952;
+  --gold-soft: #cbb386;
+  --gold-hairline: rgba(169, 137, 82, 0.32);
+
+  /* Ink */
+  --ink: #1e241f;
+  --ink-soft: #434942;
+  --muted: #69665b;
+  --on-dark: #f4efe6;
+  --on-dark-muted: rgba(244, 239, 230, 0.72);
+  --on-dark-subtle: rgba(244, 239, 230, 0.48);
+
+  /* Borders */
+  --rule-light: rgba(30, 36, 31, 0.12);
+  --rule-light-strong: rgba(30, 36, 31, 0.24);
+  --rule-dark: rgba(244, 239, 230, 0.14);
+  --rule-dark-strong: rgba(244, 239, 230, 0.28);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.7rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.96875rem;
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-h3: clamp(1.5rem, 2.2vw, 2.15rem);
+  --text-h2: clamp(2.45rem, 5vw, 4.75rem);
+  --text-h1: clamp(3.1rem, 7.6vw, 7.15rem);
+  --text-hero-alt: clamp(2.35rem, 5.4vw, 5.15rem);
+
+  /* Spacing */
+  --gutter: clamp(1.25rem, 4.2vw, 4.75rem);
+  --section-py: clamp(5.5rem, 11vw, 10.5rem);
+  --container-max: 1480px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-nav: 50;
+  --z-modal: 90;
+  --z-preloader: 120;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  background-color: var(--forest-deep);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.68;
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--forest);
+  color: var(--ivory);
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Editorial Utility Classes */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--wide {
+  width: 100%;
+  max-width: 1640px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.75;
+}
+
+.eyebrow--light {
+  color: var(--gold-soft);
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+.display-serif {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.display-serif em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.section-heading em {
+  font-style: italic;
+}
+
+.body-copy {
+  font-size: var(--text-base);
+  line-height: 1.78;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.body-copy--light {
+  color: var(--on-dark-muted);
+}
+
+.lead-copy {
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.lead-copy--light {
+  color: rgba(244, 239, 230, 0.84);
+}
+
+/* Text mask reveal utility */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-line__inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Image frame reveal utility */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--beige);
+}
+
+.media-frame--dark {
+  background-color: var(--forest-deep);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Refined Luxury Buttons */
+.btn-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2.15rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: color 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial),
+    background-color 0.45s var(--ease-editorial), transform 0.35s var(--ease-editorial);
+}
+
+.btn-pill svg {
+  transition: transform 0.4s var(--ease-editorial);
+}
+
+.btn-pill:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-pill--light {
+  color: var(--ivory);
+  border: 1px solid rgba(244, 239, 230, 0.45);
+  background: rgba(18, 32, 25, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-pill--light:hover {
+  background: var(--ivory);
+  color: var(--forest);
+  border-color: var(--ivory);
+}
+
+.btn-pill--dark {
+  color: var(--ivory);
+  background: var(--forest);
+  border: 1px solid var(--forest);
+}
+
+.btn-pill--dark:hover {
+  background: var(--moss);
+  border-color: var(--moss);
+}
+
+.btn-pill--gold {
+  color: var(--forest-deep);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-soft);
+}
+
+.btn-pill--gold:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+
+.btn-pill--outline-dark {
+  color: var(--ink);
+  border: 1px solid var(--rule-light-strong);
+  background: transparent;
+}
+
+.btn-pill--outline-dark:hover {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+.btn-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid currentColor;
+  transition: color 0.35s var(--ease-editorial), gap 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial);
+}
+
+.btn-link:hover {
+  gap: 1rem;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-link--on-dark:hover {
+  color: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+/* Subtle film grain overlay (pure CSS noise, zero network) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(30, 36, 31, 0.75) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

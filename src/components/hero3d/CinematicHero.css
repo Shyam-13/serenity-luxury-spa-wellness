@@ -1,0 +1,290 @@
+.chero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: #1c241d;
+  color: #f7f4ee;
+}
+
+.chero__canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chero__lost-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft edge scrim for effortless legibility without darkening the 3D photography */
+.chero__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      180deg,
+      rgba(26, 30, 25, 0.34) 0%,
+      rgba(26, 30, 25, 0.0) 20%,
+      rgba(26, 30, 25, 0.0) 68%,
+      rgba(22, 26, 21, 0.48) 100%
+    );
+}
+
+.chero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e4d5b7;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.chero__eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.chero__eyebrow--plain::before {
+  display: none;
+}
+
+/* Scene 01 Arrival Overlay */
+.chero__intro {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(4.2rem, 8vh, 6.2rem);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chero__intro.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chero__intro-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.chero__intro-title {
+  font-size: clamp(2.85rem, 6.5vw, 5.9rem);
+  line-height: 1.02;
+  color: #faf6ef;
+  max-width: 15ch;
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.36);
+}
+
+.chero__intro-sub {
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(247, 244, 238, 0.88);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+}
+
+.chero__scroll-cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(4.2rem, 8vh, 6.2rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 238, 0.88);
+  animation: heroFloat 2.3s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Scenes 02-06 Minimal Bottom-Left Story Labels */
+.chero__label {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(3.8rem, 7.5vh, 5.2rem);
+  z-index: 3;
+  max-width: min(460px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chero__label.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chero__label-title {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.06;
+  color: #faf6ef;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+  animation: labelSwap 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chero__label-sub {
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+  line-height: 1.62;
+  color: rgba(247, 244, 238, 0.86);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes labelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scene 07 Final Reveal */
+.chero__finale {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem var(--gutter);
+  gap: 1.2rem;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chero__finale.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.chero__finale-title {
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  line-height: 1.02;
+  color: #faf6ef;
+  text-shadow: 0 12px 46px rgba(0, 0, 0, 0.44);
+}
+
+.chero__finale-sub {
+  max-width: 46ch;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: rgba(247, 244, 238, 0.9);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.48);
+}
+
+/* Bottom Progress Rail */
+.chero__progress {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 1.25rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 238, 0.86);
+  pointer-events: none;
+}
+
+.chero__progress-name {
+  min-width: 110px;
+  color: #e4d5b7;
+}
+
+.chero__progress-track {
+  flex: 1;
+  height: 1.5px;
+  background-color: rgba(247, 244, 238, 0.24);
+  overflow: hidden;
+}
+
+.chero__progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: #e4d5b7;
+  transform-origin: left center;
+}
+
+/* WebGL Fallback */
+.chero-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 5rem;
+}
+
+.chero-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chero-fallback__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 26, 20, 0.42), rgba(20, 26, 20, 0.72));
+}
+
+.chero-fallback__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .chero__scroll-cue,
+  .chero__progress-name {
+    display: none;
+  }
+}
